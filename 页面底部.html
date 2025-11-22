@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系我们 - 海洋动物守护者</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义主题 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#0FC6C2',
+            accent: '#FF7D00',
+            dark: '#0A2463',
+            light: '#E8F4F8'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      }
+      .card-hover {
+        @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+      }
+      .form-input {
+        @apply w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all;
+      }
+      .form-label {
+        @apply block text-gray-700 font-medium mb-2;
+      }
+      .error-message {
+        @apply text-red-500 text-sm mt-1 hidden;
+      }
+      .search-highlight {
+        @apply bg-yellow-200 font-medium;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-gray-50 text-gray-800 overflow-x-hidden">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-dark/90 backdrop-blur-md shadow-lg">
+    <nav class="container mx-auto px-4 py-4 flex items-center justify-between flex-wrap">
+      <a href="#top" class="flex items-center space-x-2 mb-4 md:mb-0">
+        <i class="fa fa-life-ring text-white text-2xl"></i>
+        <span class="text-white font-bold text-xl md:text-2xl text-shadow">海洋动物守护者</span>
+      </a>
+      
+      <!-- 搜索区域 - 整合到导航栏 -->
+      <div class="w-full md:w-auto md:flex-grow md:mx-6 mb-4 md:mb-0">
+        <div class="relative">
+          <input 
+            type="text" 
+            id="site-search" 
+            placeholder="搜索页面内容..." 
+            class="w-full pl-12 pr-10 py-2 rounded-full shadow-md focus:outline-none focus:ring-2 focus:ring-primary text-sm"
+          >
+          <i class="fa fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <button id="clear-search" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 hidden">
+            <i class="fa fa-times"></i>
+          </button>
+        </div>
+        <div id="search-results" class="mt-2 text-sm text-gray-300 hidden">
+          <p><span id="result-count">0</span> 个匹配结果</p>
+        </div>
+        <div id="no-results" class="mt-2 text-sm text-red-400 hidden">
+          <p>未找到匹配内容</p>
+        </div>
+      </div>
+      
+      <!-- 桌面导航 -->
+      <div class="hidden md:flex items-center space-x-4">
+        <a href="#top" class="text-white hover:text-accent transition-colors font-medium">网站首页</a>
+        <a href="#animals" class="text-white hover:text-accent transition-colors font-medium">濒危动物</a>
+        <a href="#protection" class="text-white hover:text-accent transition-colors font-medium">保护措施</a>
+        <a href="#news" class="text-white hover:text-accent transition-colors font-medium">最新资讯</a>
+        <a href="#contact" class="text-accent font-medium">联系我们</a>
+      </div>
+      
+      <!-- 移动端菜单按钮 -->
+      <button id="menu-toggle" class="md:hidden text-white text-2xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </nav>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden bg-white shadow-lg absolute w-full left-0 top-full transform -translate-y-full opacity-0 transition-all duration-300 pointer-events-none">
+      <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+        <a href="#top" class="text-primary hover:text-accent py-2 border-b border-gray-100 mobile-link">网站首页</a>
+        <a href="#animals" class="text-primary hover:text-accent py-2 border-b border-gray-100 mobile-link">濒危动物</a>
+        <a href="#protection" class="text-primary hover:text-accent py-2 border-b border-gray-100 mobile-link">保护措施</a>
+        <a href="#news" class="text-primary hover:text-accent py-2 border-b border-gray-100 mobile-link">最新资讯</a>
+        <a href="#contact" class="text-accent py-2 mobile-link">联系我们</a>
+        <button class="bg-accent hover:bg-accent/90 text-white px-5 py-3 rounded-full transition-all">
+          立即捐赠
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 页面标题区 -->
+  <section id="top" class="pt-32 pb-20 bg-gradient-to-b from-dark to-primary">
+    <div class="container mx-auto px-6 text-center">
+      <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-white mb-6 text-shadow">海洋动物守护者</h1>
+      <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 max-w-3xl mx-auto">
+        共同守护蓝色家园，保护海洋生物多样性，让海洋动物拥有安全的生存环境
+      </p>
+    </div>
+  </section>
+
+  <!-- 濒危动物部分 -->
+  <section id="animals" class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-dark mb-2 text-center">濒危海洋动物</h2>
+      <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">这些海洋生物正面临生存威胁，需要我们的关注和保护</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="https://picsum.photos/id/237/600/400" alt="海龟" class="w-full h-56 object-cover">
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-dark mb-2">海龟</h3>
+            <p class="text-gray-600">海龟面临的主要威胁包括塑料污染、栖息地丧失和非法捕猎。全球现存的7种海龟中，有6种被列为濒危或易危物种。</p>
+          </div>
+        </div>
+        
+        <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="https://picsum.photos/id/1025/600/400" alt="鲸鱼" class="w-full h-56 object-cover">
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-dark mb-2">鲸鱼</h3>
+            <p class="text-gray-600">商业捕鲸、海洋噪音污染和船只碰撞是鲸鱼生存的主要威胁。许多鲸类物种，如蓝鲸和北太平洋露脊鲸，数量已极度稀少。</p>
+          </div>
+        </div>
+        
+        <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="https://picsum.photos/id/1074/600/400" alt="珊瑚礁" class="w-full h-56 object-cover">
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-dark mb-2">珊瑚礁</h3>
+            <p class="text-gray-600">虽然不是动物，但珊瑚礁是无数海洋生物的家园。气候变化导致的海水升温、海洋酸化和污染正导致全球珊瑚大面积白化死亡。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 保护措施部分 -->
+  <section id="protection" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-dark mb-2 text-center">保护措施</h2>
+      <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">我们可以通过以下方式为海洋动物保护贡献力量</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="bg-white p-6 rounded-xl shadow-md flex">
+          <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mr-4 flex-shrink-0">
+            <i class="fa fa-ban text-primary text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-dark mb-2">减少塑料制品使用</h3>
+            <p class="text-gray-600">使用可重复使用的物品替代一次性塑料，减少塑料垃圾进入海洋的机会，保护海洋动物免受误食和缠绕的威胁。</p>
+          </div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-md flex">
+          <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mr-4 flex-shrink-0">
+            <i class="fa fa-shopping-bag text-primary text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-dark mb-2">选择可持续海鲜</h3>
+            <p class="text-gray-600">购买带有可持续认证的海鲜产品，支持负责任的渔业 practices，避免选择濒危物种或通过破坏性方式捕捞的海产品。</p>
+          </div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-md flex">
+          <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mr-4 flex-shrink-0">
+            <i class="fa fa-recycle text-primary text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-dark mb-2">正确回收垃圾</h3>
+            <p class="text-gray-600">做好垃圾分类和回收工作，特别是电池、化学品等有害物质，防止它们通过雨水冲刷进入海洋生态系统。</p>
+          </div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl shadow-md flex">
+          <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mr-4 flex-shrink-0">
+            <i class="fa fa-flag text-primary text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-dark mb-2">参与海滩清理</h3>
+            <p class="text-gray-600">加入当地的海滩或海洋清理活动，帮助清除已经进入海洋环境的垃圾，同时提高公众对海洋污染问题的认识。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新资讯部分 -->
+  <section id="news" class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-dark mb-2 text-center">最新资讯</h2>
+      <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">了解海洋保护领域的最新动态和研究成果</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="https://picsum.photos/id/1028/600/400" alt="海洋保护区扩大" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="text-sm text-gray-500 mb-2">2023-06-15</div>
+            <h3 class="text-xl font-bold text-dark mb-3">国家海洋保护区面积扩大30%</h3>
+            <p class="text-gray-600 mb-4">政府宣布将扩大多个海洋保护区的范围，为濒危海洋生物提供更广阔的栖息地，这一举措受到环保组织的广泛欢迎。</p>
+            <a href="#" class="text-primary font-medium hover:text-accent transition-colors">阅读更多</a>
+          </div>
+        </div>
+        
+        <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="https://picsum.photos/id/1029/600/400" alt="塑料回收技术" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="text-sm text-gray-500 mb-2">2023-05-28</div>
+            <h3 class="text-xl font-bold text-dark mb-3">新型塑料降解技术取得突破</h3>
+            <p class="text-gray-600 mb-4">科学家开发出一种能在海洋环境中快速降解塑料的新技术，有望解决长期困扰海洋生态系统的塑料污染问题。</p>
+            <a href="#" class="text-primary font-medium hover:text-accent transition-colors">阅读更多</a>
+          </div>
+        </div>
+        
+        <div class="bg-light rounded-xl overflow-hidden shadow-md card-hover">
+          <img src="https://picsum.photos/id/1039/600/400" alt="海龟保护项目" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="text-sm text-gray-500 mb-2">2023-05-10</div>
+            <h3 class="text-xl font-bold text-dark mb-3">海龟保护项目初见成效</h3>
+            <p class="text-gray-600 mb-4">经过五年的努力，我国南海海龟保护项目取得显著成效，海龟产卵量较项目启动时增长了45%，种群数量呈现恢复趋势。</p>
+            <a href="#" class="text-primary font-medium hover:text-accent transition-colors">阅读更多</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我们部分 -->
+  <section id="contact" class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- 联系信息 -->
+        <div id="contact-info">
+          <h2 class="text-3xl font-bold text-dark mb-8">联系方式</h2>
+          
+          <div class="space-y-8">
+            <div class="flex items-start">
+              <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-6 flex-shrink-0">
+                <i class="fa fa-map-marker text-primary text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-dark mb-2">地址</h3>
+                <p class="text-gray-600">北京市朝阳区海洋保护中心大厦15层</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-6 flex-shrink-0">
+                <i class="fa fa-phone text-primary text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-dark mb-2">电话</h3>
+                <p class="text-gray-600">+86 10 8888 7777</p>
+                <p class="text-gray-600 mt-1">工作时间: 周一至周五 9:00-18:00</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-6 flex-shrink-0">
+                <i class="fa fa-envelope-o text-primary text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-dark mb-2">邮箱</h3>
+                <p class="text-gray-600">contact@oceanprotect.org</p>
+                <p class="text-gray-600 mt-1">info@oceanprotect.org (信息咨询)</p>
+                <p class="text-gray-600 mt-1">volunteer@oceanprotect.org (志愿者申请)</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-6 flex-shrink-0">
+                <i class="fa fa-weixin text-primary text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-dark mb-2">微信公众号</h3>
+                <p class="text-gray-600">海洋守护者协会</p>
+                <div class="mt-3 bg-gray-100 p-3 inline-block rounded-lg">
+                  <img src="https://picsum.photos/id/1/120/120" alt="微信公众号二维码" class="w-32 h-32">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-12">
+            <h3 class="text-xl font-bold text-dark mb-4">关注我们</h3>
+            <div class="flex space-x-4">
+              <a href="#" class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors">
+                <i class="fa fa-weibo"></i>
+              </a>
+              <a href="#" class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors">
+                <i class="fa fa-weixin"></i>
+              </a>
+              <a href="#" class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors">
+                <i class="fa fa-instagram"></i>
+              </a>
+              <a href="#" class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors">
+                <i class="fa fa-youtube-play"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 建议提交表单 -->
+        <div id="suggestion-form-section">
+          <div class="bg-light rounded-2xl p-8 shadow-lg">
+            <h2 class="text-3xl font-bold text-dark mb-6">提交保护建议</h2>
+            <p class="text-gray-600 mb-8">
+              您对海洋动物保护有任何想法、建议或发现问题，都可以通过以下表单告诉我们，我们会认真对待每一条反馈。
+            </p>
+            
+            <form id="suggestion-form" class="space-y-6">
+              <div>
+                <label for="name" class="form-label">您的姓名 <span class="text-red-500">*</span></label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="请输入您的姓名">
+                <div class="error-message" id="name-error">请输入您的姓名</div>
+              </div>
+              
+              <div>
+                <label for="email" class="form-label">联系邮箱 <span class="text-red-500">*</span></label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="请输入您的邮箱地址">
+                <div class="error-message" id="email-error">请输入有效的邮箱地址</div>
+              </div>
+              
+              <div>
+                <label for="phone" class="form-label">联系电话</label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="请输入您的联系电话（选填）">
+              </div>
+              
+              <div>
+                <label for="suggestion-type" class="form-label">建议类型 <span class="text-red-500">*</span></label>
+                <select id="suggestion-type" name="suggestion-type" class="form-input">
+                  <option value="">请选择建议类型</option>
+                  <option value="protection-measure">保护措施建议</option>
+                  <option value="project-advice">项目活动建议</option>
+                  <option value="species-protection">特定物种保护建议</option>
+                  <option value="pollution-report">污染问题举报</option>
+                  <option value="volunteer-idea">志愿者活动建议</option>
+                  <option value="other">其他建议</option>
+                </select>
+                <div class="error-message" id="type-error">请选择建议类型</div>
+              </div>
+              
+              <div>
+                <label for="suggestion-content" class="form-label">建议内容 <span class="text-red-500">*</span></label>
+                <textarea id="suggestion-content" name="suggestion-content" rows="6" class="form-input" placeholder="请详细描述您的建议或发现的问题..."></textarea>
+                <div class="error-message" id="content-error">请输入建议内容（至少20个字）</div>
+                <div class="text-right text-gray-500 text-sm mt-1">
+                  <span id="word-count">0</span> 个字
+                </div>
+              </div>
+              
+              <div>
+                <label class="flex items-start">
+                  <input type="checkbox" id="agree-terms" name="agree-terms" class="mt-1 mr-3">
+                  <span class="text-gray-600 text-sm">我同意海洋守护者协会可以根据<a href="#" class="text-primary hover:underline">隐私政策</a>处理我的个人信息，并同意接收相关活动通知。</span>
+                </label>
+                <div class="error-message" id="terms-error">请同意隐私政策</div>
+              </div>
+              
+              <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+                提交建议
+              </button>
+            </form>
+            
+            <!-- 提交成功消息（默认隐藏） -->
+            <div id="success-message" class="hidden mt-8 p-6 bg-green-50 border border-green-200 rounded-lg">
+              <div class="flex items-center mb-4">
+                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                  <i class="fa fa-check text-green-500"></i>
+                </div>
+                <h3 class="text-xl font-bold text-green-700">提交成功！</h3>
+              </div>
+              <p class="text-green-600">
+                感谢您的宝贵建议！我们会认真阅读并评估您的建议，相关负责人会在3-5个工作日内与您联系（如果您留下了联系方式）。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 志愿者招募 -->
+  <section id="volunteer" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">加入我们的志愿者团队</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+          无论您有多少时间可以奉献，我们都欢迎您加入海洋守护者志愿者团队，一起为保护海洋动物贡献力量。
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-8 text-center shadow-md card-hover">
+          <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+            <i class="fa fa-hand-paper-o text-primary text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-dark mb-3">海滩清理志愿者</h3>
+          <p class="text-gray-600 mb-6">参与定期的海滩垃圾清理活动，减少海洋塑料污染，保护海岸生态环境。</p>
+          <a href="#" class="inline-block text-primary font-medium hover:text-accent transition-colors">
+            了解详情 <i class="fa fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 text-center shadow-md card-hover">
+          <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+            <i class="fa fa-microphone text-primary text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-dark mb-3">科普宣传志愿者</h3>
+          <p class="text-gray-600 mb-6">参与海洋保护知识普及活动，走进学校和社区，传播海洋保护理念。</p>
+          <a href="#" class="inline-block text-primary font-medium hover:text-accent transition-colors">
+            了解详情 <i class="fa fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 text-center shadow-md card-hover">
+          <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+            <i class="fa fa-pencil text-primary text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-dark mb-3">线上志愿者</h3>
+          <p class="text-gray-600 mb-6">通过线上平台参与内容创作、翻译、数据分析等工作，灵活安排时间。</p>
+          <a href="#" class="inline-block text-primary font-medium hover:text-accent transition-colors">
+            了解详情 <i class="fa fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white pt-16 pb-8">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <i class="fa fa-life-ring text-accent text-2xl"></i>
+            <span class="font-bold text-xl">海洋守护者</span>
+          </div>
+          <p class="text-gray-400 mb-6">我们致力于保护海洋生态系统，维护海洋生物多样性，为后代留下一个健康的蓝色星球。</p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
+              <i class="fa fa-facebook"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
+              <i class="fa fa-twitter"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
+              <i class="fa fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="font-bold text-lg mb-6">快速链接</h3>
+          <ul class="space-y-3">
+            <li><a href="#top" class="text-gray-400 hover:text-accent transition-colors">网站首页</a></li>
+            <li><a href="#animals" class="text-gray-400 hover:text-accent transition-colors">濒危动物</a></li>
+            <li><a href="#protection" class="text-gray-400 hover:text-accent transition-colors">保护措施</a></li>
+            <li><a href="#news" class="text-gray-400 hover:text-accent transition-colors">最新资讯</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-accent transition-colors">联系我们</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="font-bold text-lg mb-6">保护项目</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">海龟保护计划</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">珊瑚礁恢复项目</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">海洋塑料清理行动</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">可持续渔业推广</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">海洋保护区建设</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="font-bold text-lg mb-6">联系方式</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+              <span class="text-gray-400">北京市朝阳区海洋保护中心大厦</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-phone text-accent mr-3"></i>
+              <span class="text-gray-400">+86 10 8888 7777</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-envelope-o text-accent mr-3"></i>
+              <span class="text-gray-400">contact@oceanprotect.org</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+        <p>&copy; 2023 海洋守护者协会 版权所有 | 保护海洋，人人有责</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-primary/90 z-50">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 保存原始HTML内容用于搜索重置
+    let originalContent = {};
+    
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      // 保存各部分原始内容
+      const sections = ['#top', '#animals', '#protection', '#news', '#contact', '#volunteer'];
+      sections.forEach(section => {
+        const element = document.querySelector(section);
+        if (element) {
+          originalContent[section] = element.innerHTML;
+        }
+      });
+      
+      // 初始化搜索功能
+      initSearch();
+    });
+
+    // 页面内平滑跳转
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          // 关闭移动菜单（如果打开）
+          if (menuOpen) {
+            toggleMobileMenu();
+          }
+          
+          // 平滑滚动到目标位置
+          window.scrollTo({
+            top: targetElement.offsetTop - 80, // 减去导航栏高度
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('shadow-lg');
+        navbar.classList.add('py-2');
+        navbar.classList.remove('py-4');
+      } else {
+        navbar.classList.remove('shadow-lg');
+        navbar.classList.add('py-4');
+        navbar.classList.remove('py-2');
+      }
+    });
+
+    // 移动端菜单
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+
+    function toggleMobileMenu() {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        mobileMenu.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        menuToggle.innerHTML = '<i class="fa fa-times"></i>';
+      } else {
+        mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+        mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+      }
+    }
+
+    menuToggle.addEventListener('click', toggleMobileMenu);
+    
+    // 移动端链接点击后关闭菜单
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', toggleMobileMenu);
+    });
+
+    // 返回顶部按钮
+    const backToTopBtn = document.getElementById('back-to-top');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTopBtn.classList.remove('opacity-0', 'invisible');
+        backToTopBtn.classList.add('opacity-100', 'visible');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'invisible');
+        backToTopBtn.classList.remove('opacity-100', 'visible');
+      }
+    });
+    
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // 搜索功能实现
+    function initSearch() {
+      const searchInput = document.getElementById('site-search');
+      const clearSearchBtn = document.getElementById('clear-search');
+      const searchResults = document.getElementById('search-results');
+      const resultCount = document.getElementById('result-count');
+      const noResults = document.getElementById('no-results');
+      
+      // 监听搜索输入
+      searchInput.addEventListener('input', handleSearch);
+      
+      // 清除搜索
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        searchResults.classList.add('hidden');
+        noResults.classList.add('hidden');
+        resetSearchHighlights();
+      });
+      
+      // 处理搜索逻辑
+      function handleSearch() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        
+        // 显示/隐藏清除按钮
+        if (searchTerm) {
+          clearSearchBtn.classList.remove('hidden');
+        } else {
+          clearSearchBtn.classList.add('hidden');
+          searchResults.classList.add('hidden');
+          noResults.classList.add('hidden');
+          resetSearchHighlights();
+          return;
+        }
+        
+        // 重置之前的高亮
+        resetSearchHighlights();
+        
+        // 搜索所有内容区域
+        const sections = ['#top', '#animals', '#protection', '#news', '#contact', '#volunteer'];
+        let totalMatches = 0;
+        let firstMatchElement = null;
+        
+        sections.forEach(section => {
+          const element = document.querySelector(section);
+          if (element) {
+            // 获取元素文本内容
+            const html = element.innerHTML;
+            // 构建正则表达式，全局匹配且不区分大小写
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            
+            // 检查是否有匹配
+            if (regex.test(html)) {
+              // 替换文本，添加高亮标记
+              const newHtml = html.replace(regex, '<span class="search-highlight">$1</span>');
+              element.innerHTML = newHtml;
+              
+              // 计算匹配数量
+              const matches = html.match(regex);
+              totalMatches += matches ? matches.length : 0;
+              
+              // 记录第一个匹配元素
+              if (!firstMatchElement) {
+                firstMatchElement = element;
+              }
+            }
+          }
+        });
+        
+        // 更新搜索结果显示
+        if (totalMatches > 0) {
+          resultCount.textContent = totalMatches;
+          searchResults.classList.remove('hidden');
+          noResults.classList.add('hidden');
+          
+          // 滚动到第一个匹配位置
+          if (firstMatchElement) {
+            firstMatchElement.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        } else {
+          searchResults.classList.add('hidden');
+          noResults.classList.remove('hidden');
+        }
+      }
+      
+      // 重置搜索高亮
+      function resetSearchHighlights() {
+        const sections = ['#top', '#animals', '#protection', '#news', '#contact', '#volunteer'];
+        sections.forEach(section => {
+          const element = document.querySelector(section);
+          if (element && originalContent[section]) {
+            element.innerHTML = originalContent[section];
+          }
+        });
+      }
+    }
+
+    // 表单处理
+    const suggestionForm = document.getElementById('suggestion-form');
+    const successMessage = document.getElementById('success-message');
+    const suggestionContent = document.getElementById('suggestion-content');
+    const wordCount = document.getElementById('word-count');
+    
+    // 实时字数统计
+    suggestionContent.addEventListener('input', () => {
+      const count = suggestionContent.value.length;
+      wordCount.textContent = count;
+      
+      // 字数达到要求时改变颜色
+      if (count >= 20) {
+        wordCount.classList.add('text-green-500');
+        wordCount.classList.remove('text-gray-500');
+      } else {
+        wordCount.classList.remove('text-green-500');
+        wordCount.classList.add('text-gray-500');
+      }
+    });
+    
+    // 表单验证
+    function validateForm() {
+      let isValid = true;
+      
+      // 姓名验证
+      const name = document.getElementById('name');
+      const nameError = document.getElementById('name-error');
+      if (!name.value.trim()) {
+        nameError.classList.remove('hidden');
+        name.classList.add('border-red-500');
+        isValid = false;
+      } else {
+        nameError.classList.add('hidden');
+        name.classList.remove('border-red-500');
+      }
+      
+      // 邮箱验证
+      const email = document.getElementById('email');
+      const emailError = document.getElementById('email-error');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value.trim())) {
+        emailError.classList.remove('hidden');
+        email.classList.add('border-red-500');
+        isValid = false;
+      } else {
+        emailError.classList.add('hidden');
+        email.classList.remove('border-red-500');
+      }
+      
+      // 建议类型验证
+      const suggestionType = document.getElementById('suggestion-type');
+      const typeError = document.getElementById('type-error');
+      if (!suggestionType.value) {
+        typeError.classList.remove('hidden');
+        suggestionType.classList.add('border-red-500');
+        isValid = false;
+      } else {
+        typeError.classList.add('hidden');
+        suggestionType.classList.remove('border-red-500');
+      }
+      
+      // 建议内容验证
+      const contentError = document.getElementById('content-error');
+      if (suggestionContent.value.length < 20) {
+        contentError.classList.remove('hidden');
+        suggestionContent.classList.add('border-red-500');
+        isValid = false;
+      } else {
+        contentError.classList.add('hidden');
+        suggestionContent.classList.remove('border-red-500');
+      }
+      
+      // 同意条款验证
+      const agreeTerms = document.getElementById('agree-terms');
+      const termsError = document.getElementById('terms-error');
+      if (!agreeTerms.checked) {
+        termsError.classList.remove('hidden');
+        isValid = false;
+      } else {
+        termsError.classList.add('hidden');
+      }
+      
+      return isValid;
+    }
+    
+    // 表单提交处理
+    suggestionForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      if (validateForm()) {
+        // 模拟表单提交
+        suggestionForm.classList.add('opacity-50', 'pointer-events-none');
+        
+        setTimeout(() => {
+          // 显示成功消息
+          suggestionForm.classList.add('hidden');
+          successMessage.classList.remove('hidden');
+          
+          // 重置表单（实际应用中可能需要保留数据或清空）
+          suggestionForm.reset();
+          wordCount.textContent = '0';
+          
+          // 滚动到成功消息
+          successMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 1500);
+      } else {
+        // 滚动到第一个错误字段
+        const firstError = document.querySelector('.error-message:not(.hidden)');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    });
+    
+    // 输入框获取焦点时清除错误状态
+    const formInputs = document.querySelectorAll('.form-input, #agree-terms');
+    formInputs.forEach(input => {
+      input.addEventListener('focus', () => {
+        const errorElement = input.id ? document.getElementById(`${input.id}-error`) : null;
+        if (errorElement) {
+          errorElement.classList.add('hidden');
+        }
+        input.classList.remove('border-red-500');
+      });
+    });
+  </script>
+</body>
+</html>
